@@ -90,11 +90,8 @@
     <!-- Total Balance Banner (Subtle Monobank style top summary) -->
     <div class="mb-5 px-4 py-3 rounded-2xl bg-white/[0.03] border border-white/[0.07] backdrop-blur-md flex items-center justify-between">
       <div>
-        <span class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold block">Общий баланс (основная валюта)</span>
-        <div class="flex items-baseline gap-2.5 mt-0.5">
-          <div class="font-display font-extrabold text-xl text-white tracking-tight" id="totalBalanceDisplay">0 ₴</div>
-          <div class="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-lg" id="totalUsdBadge">+ 0 $</div>
-        </div>
+        <span class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold block">Общий баланс</span>
+        <div class="font-display font-extrabold text-xl text-white tracking-tight mt-0.5" id="totalBalanceDisplay">0 ₴</div>
       </div>
       <div class="flex items-center gap-2">
         <button onclick="openTransferModal()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-vice-purple/30 to-vice-pink/30 hover:from-vice-purple/40 hover:to-vice-pink/40 border border-vice-pink/30 text-xs font-semibold text-white flex items-center gap-1.5 active:scale-95 transition-all shadow-md">
@@ -104,7 +101,7 @@
       </div>
     </div>
 
-    <!-- THREE CARDS SECTION (Monobank Black + Vice Vault + Dollar Card) -->
+    <!-- DUAL CARDS SECTION (Monobank Black Card + GTA 6 Vice Vault) -->
     <section class="space-y-4 mb-6">
       
       <!-- CARD 1: ОСНОВНЫЕ ДЕНЬГИ (Monobank Black x Vice Neon) -->
@@ -207,50 +204,6 @@
         </div>
       </div>
 
-      <!-- CARD 3: ДОЛЛАРОВЫЙ СЧЁТ ($ USD — Monobank White/Gold x Vice Emerald) -->
-      <div id="card-usd" class="group relative rounded-[26px] p-[1.5px] bg-gradient-to-br from-emerald-400/50 via-vice-gold/40 to-vice-cyan/40 shadow-2xl shadow-emerald-950/30 transition-transform duration-300 hover:-translate-y-0.5">
-        <div class="relative rounded-[25px] bg-gradient-to-br from-[#0F1B18] via-[#0B1211] to-[#080B0B] p-5 overflow-hidden">
-          <!-- Emerald & Gold Glow -->
-          <div class="absolute -right-10 -bottom-12 w-48 h-48 bg-gradient-to-tl from-emerald-500/20 via-vice-gold/10 to-transparent rounded-full blur-2xl pointer-events-none"></div>
-          <div class="absolute right-4 top-4 opacity-10 pointer-events-none">
-            <i class="ph-fill ph-currency-dollar text-6xl text-emerald-400"></i>
-          </div>
-
-          <div class="flex items-center justify-between mb-4 relative z-10">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-xl bg-emerald-500/15 flex items-center justify-center border border-emerald-400/30">
-                <i class="ph-bold ph-currency-dollar text-emerald-400 text-lg"></i>
-              </div>
-              <div>
-                <h2 class="text-sm font-bold text-white leading-tight">Долларовый счёт</h2>
-                <span class="text-[11px] text-emerald-400/80 font-medium">USD Card •••• 7777</span>
-              </div>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-vice-gold/15 text-vice-gold border border-vice-gold/30">$ USD</span>
-          </div>
-
-          <!-- Animated USD Balance -->
-          <div class="mb-5 relative z-10">
-            <div class="flex items-baseline gap-1.5">
-              <span id="usdBalanceDisplay" class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-emerald-100 to-emerald-400 transition-all duration-300">0</span>
-              <span class="font-display font-bold text-xl text-emerald-400">$</span>
-            </div>
-          </div>
-
-          <!-- Quick Action Buttons (+ Добавить / - Отнять) -->
-          <div class="grid grid-cols-2 gap-3 relative z-10">
-            <button onclick="openActionModal('usd', 'add')" class="py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:opacity-95 text-black active:scale-95 transition-all font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
-              <i class="ph-bold ph-plus text-base"></i>
-              <span>Добавить</span>
-            </button>
-            <button onclick="openActionModal('usd', 'sub')" class="py-3 px-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.13] text-white border border-white/10 active:scale-95 transition-all font-bold text-sm flex items-center justify-center gap-2">
-              <i class="ph-bold ph-minus text-base text-emerald-400"></i>
-              <span>Отнять</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
     </section>
 
     <!-- TRANSACTION HISTORY SECTION (Monobank Clean Feed) -->
@@ -270,7 +223,6 @@
         <button onclick="setFilter('all')" id="filter-all" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-black transition-all">Все</button>
         <button onclick="setFilter('main')" id="filter-main" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-zinc-400 hover:text-white transition-all">Основные</button>
         <button onclick="setFilter('savings')" id="filter-savings" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-zinc-400 hover:text-white transition-all">Отложенные</button>
-        <button onclick="setFilter('usd')" id="filter-usd" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-zinc-400 hover:text-white transition-all">Доллары $</button>
       </div>
 
       <!-- Transactions List -->
@@ -310,12 +262,12 @@
         <div class="relative flex items-center justify-center bg-black/40 border border-white/10 focus-within:border-vice-pink rounded-2xl px-4 py-4 transition-colors">
           <input type="number" id="amountInput" inputmode="decimal" step="any" min="0" placeholder="0" 
             class="w-full bg-transparent text-center font-display font-extrabold text-4xl text-white placeholder-zinc-600 focus:outline-none" />
-          <span id="modalCurrencySymbol" class="font-display font-bold text-2xl text-zinc-400 ml-2">₴</span>
+          <span class="currency-symbol font-display font-bold text-2xl text-zinc-400 ml-2">₴</span>
         </div>
       </div>
 
       <!-- Quick Preset Chips (Monobank style) -->
-      <div id="presetChipsRow" class="grid grid-cols-4 gap-2 mb-4">
+      <div class="grid grid-cols-4 gap-2 mb-4">
         <button type="button" onclick="addPresetAmount(100)" class="py-2 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 text-xs font-bold text-zinc-300 border border-white/5 transition-all">+100</button>
         <button type="button" onclick="addPresetAmount(500)" class="py-2 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 text-xs font-bold text-zinc-300 border border-white/5 transition-all">+500</button>
         <button type="button" onclick="addPresetAmount(1000)" class="py-2 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 text-xs font-bold text-zinc-300 border border-white/5 transition-all">+1 000</button>
@@ -479,14 +431,8 @@
       70% { box-shadow: 0 0 0 14px rgba(0, 240, 255, 0); }
       100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
     }
-    @keyframes neonFlashEmerald {
-      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75); }
-      70% { box-shadow: 0 0 0 14px rgba(52, 211, 153, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-    }
     .flash-pink { animation: neonFlashPink 0.65s ease-out; }
     .flash-cyan { animation: neonFlashCyan 0.65s ease-out; }
-    .flash-emerald { animation: neonFlashEmerald 0.65s ease-out; }
 
     /* List item entrance animation */
     @keyframes slideInItem {
@@ -514,7 +460,6 @@
     let state = {
       mainBalance: 0,
       savingsBalance: 0,
-      usdBalance: 0,
       savingsGoal: 50000,
       currencyIndex: 0,
       transactions: []
@@ -523,14 +468,13 @@
     // Displayed animated values (for smooth number counting)
     let displayedMain = 0;
     let displayedSavings = 0;
-    let displayedUsd = 0;
     let displayedTotal = 0;
 
     // Active Modal State
-    let currentAccount = 'main'; // 'main' | 'savings' | 'usd'
+    let currentAccount = 'main'; // 'main' | 'savings'
     let currentAction = 'add';   // 'add' | 'sub'
     let transferFrom = 'main';   // 'main' | 'savings'
-    let currentFilter = 'all';   // 'all' | 'main' | 'savings' | 'usd'
+    let currentFilter = 'all';   // 'all' | 'main' | 'savings'
 
     // Load from LocalStorage safely
     function loadState() {
@@ -545,7 +489,6 @@
       }
       displayedMain = state.mainBalance;
       displayedSavings = state.savingsBalance;
-      displayedUsd = state.usdBalance || 0;
       displayedTotal = state.mainBalance + state.savingsBalance;
     }
 
@@ -558,18 +501,17 @@
     }
 
     // =========================================================================
-    // FORMATTING & NUMBER ANIMATION
+    // FORMATTING & SMOOTH NUMBER COUNTER ANIMATION
     // =========================================================================
     function formatMoney(num) {
-      const hasDecimals = num % 1 !== 0;
+      const isInteger = Number.isInteger(num);
       return num.toLocaleString('ru-RU', {
-        minimumFractionDigits: hasDecimals ? 2 : 0,
+        minimumFractionDigits: isInteger ? 0 : 2,
         maximumFractionDigits: 2
       });
     }
 
-    function animateValue(element, start, end, duration = 500, suffix = '') {
-      if (!element) return;
+    function animateValue(element, start, end, duration, suffix = '') {
       if (start === end) {
         element.textContent = formatMoney(end) + suffix;
         return;
@@ -578,9 +520,10 @@
       function update(currentTime) {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
-        const ease = 1 - Math.pow(1 - progress, 4);
+        // Ease-out expo curve for crisp Monobank feel
+        const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
         const current = start + (end - start) * ease;
-        element.textContent = formatMoney(Math.round(current * 100) / 100) + suffix;
+        element.textContent = formatMoney(Number.isInteger(end) ? Math.round(current) : current) + suffix;
         if (progress < 1) {
           requestAnimationFrame(update);
         } else {
@@ -590,14 +533,8 @@
       requestAnimationFrame(update);
     }
 
-    function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
     // =========================================================================
-    // RENDER UI
+    // UI RENDERING
     // =========================================================================
     function renderUI(animateNumbers = true) {
       const curr = CURRENCIES[state.currencyIndex];
@@ -610,27 +547,20 @@
       // Animate or set balances
       const mainEl = document.getElementById('mainBalanceDisplay');
       const savingsEl = document.getElementById('savingsBalanceDisplay');
-      const usdEl = document.getElementById('usdBalanceDisplay');
       const totalEl = document.getElementById('totalBalanceDisplay');
-      const totalUsdBadge = document.getElementById('totalUsdBadge');
 
       if (animateNumbers) {
         animateValue(mainEl, displayedMain, state.mainBalance, 550);
         animateValue(savingsEl, displayedSavings, state.savingsBalance, 550);
-        animateValue(usdEl, displayedUsd, state.usdBalance, 550);
         animateValue(totalEl, displayedTotal, total, 550, ' ' + curr.symbol);
       } else {
         mainEl.textContent = formatMoney(state.mainBalance);
         savingsEl.textContent = formatMoney(state.savingsBalance);
-        usdEl.textContent = formatMoney(state.usdBalance);
         totalEl.textContent = formatMoney(total) + ' ' + curr.symbol;
       }
 
-      totalUsdBadge.textContent = `+ ${formatMoney(state.usdBalance)} $`;
-
       displayedMain = state.mainBalance;
       displayedSavings = state.savingsBalance;
-      displayedUsd = state.usdBalance;
       displayedTotal = total;
 
       // Update Savings Goal Bar
@@ -651,7 +581,6 @@
 
       const filtered = state.transactions.filter(tx => {
         if (currentFilter === 'all') return true;
-        if (currentFilter === 'usd') return tx.account === 'usd';
         return tx.account === currentFilter || tx.type === 'transfer';
       });
 
@@ -679,14 +608,11 @@
         const isAdd = tx.type === 'add';
         const isTransfer = tx.type === 'transfer';
         const isMain = tx.account === 'main';
-        const isUsd = tx.account === 'usd';
-        const txSymbol = isUsd ? '$' : currSymbol;
 
         let iconHtml = '';
         let amountClass = '';
         let sign = '';
         let badgeText = '';
-        let badgeColorClass = isUsd ? 'text-emerald-400' : (isMain ? 'text-zinc-400' : 'text-vice-cyan/80');
 
         if (isTransfer) {
           iconHtml = `<div class="w-10 h-10 rounded-2xl bg-vice-cyan/15 border border-vice-cyan/25 flex items-center justify-center text-vice-cyan shrink-0"><i class="ph-bold ph-arrows-left-right text-lg"></i></div>`;
@@ -697,12 +623,12 @@
           iconHtml = `<div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0"><i class="ph-bold ph-arrow-down-left text-lg"></i></div>`;
           amountClass = 'text-emerald-400';
           sign = '+';
-          badgeText = isUsd ? 'Долларовый счёт' : (isMain ? 'Основные деньги' : 'Отложенные');
+          badgeText = isMain ? 'Основные деньги' : 'Отложенные';
         } else {
           iconHtml = `<div class="w-10 h-10 rounded-2xl bg-vice-pink/15 border border-vice-pink/25 flex items-center justify-center text-vice-pink shrink-0"><i class="ph-bold ph-arrow-up-right text-lg"></i></div>`;
           amountClass = 'text-white';
           sign = '−';
-          badgeText = isUsd ? 'Долларовый счёт' : (isMain ? 'Основные деньги' : 'Отложенные');
+          badgeText = isMain ? 'Основные деньги' : 'Отложенные';
         }
 
         const noteDisplay = tx.note ? tx.note : (isTransfer ? 'Перевод' : (isAdd ? 'Пополнение' : 'Списание'));
@@ -714,7 +640,7 @@
               <div class="min-w-0">
                 <p class="text-sm font-bold text-white truncate">${escapeHTML(noteDisplay)}</p>
                 <div class="flex items-center gap-1.5 text-[11px] text-zinc-400">
-                  <span class="${badgeColorClass}">${badgeText}</span>
+                  <span class="${isMain ? 'text-zinc-400' : 'text-vice-cyan/80'}">${badgeText}</span>
                   <span>•</span>
                   <span>${tx.time}</span>
                 </div>
@@ -722,7 +648,7 @@
             </div>
             <div class="text-right shrink-0 ml-3">
               <span class="font-display font-extrabold text-sm sm:text-base ${amountClass}">
-                ${sign}${formatMoney(tx.amount)} ${txSymbol}
+                ${sign}${formatMoney(tx.amount)} ${currSymbol}
               </span>
             </div>
           </div>
@@ -730,14 +656,8 @@
       }).join('');
     }
 
-    // =========================================================================
-    // CURRENCY & FILTERS
-    // =========================================================================
-    function cycleCurrency() {
-      state.currencyIndex = (state.currencyIndex + 1) % CURRENCIES.length;
-      saveState();
-      renderUI(false);
-      showToast(`Валюта: ${CURRENCIES[state.currencyIndex].label}`, 'cyan');
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
     function setFilter(filter) {
@@ -747,15 +667,20 @@
         btn.classList.add('bg-white/5', 'text-zinc-400');
       });
       const activeBtn = document.getElementById('filter-' + filter);
-      if (activeBtn) {
-        activeBtn.classList.remove('bg-white/5', 'text-zinc-400');
-        activeBtn.classList.add('bg-white', 'text-black');
-      }
+      activeBtn.classList.remove('bg-white/5', 'text-zinc-400');
+      activeBtn.classList.add('bg-white', 'text-black');
       renderTransactions();
     }
 
+    function cycleCurrency() {
+      state.currencyIndex = (state.currencyIndex + 1) % CURRENCIES.length;
+      saveState();
+      renderUI(false);
+      showToast(`Валюта: ${CURRENCIES[state.currencyIndex].label}`, 'cyan');
+    }
+
     // =========================================================================
-    // MODAL 1: ADD / SUBTRACT
+    // MODAL 1: ADD / SUBTRACT LOGIC
     // =========================================================================
     function openActionModal(account, action) {
       currentAccount = account;
@@ -771,47 +696,27 @@
       const amountInput = document.getElementById('amountInput');
       const noteInput = document.getElementById('noteInput');
       const errorBox = document.getElementById('modalError');
-      const modalSymbol = document.getElementById('modalCurrencySymbol');
-      const presetRow = document.getElementById('presetChipsRow');
 
       errorBox.classList.add('hidden');
       amountInput.value = '';
       noteInput.value = '';
 
-      if (account === 'usd') {
-        subtitle.textContent = 'Счёт: Долларовый ($ USD)';
-        modalSymbol.textContent = '$';
-        modalSymbol.className = 'font-display font-bold text-2xl text-emerald-400 ml-2';
-        presetRow.innerHTML = [10, 50, 100, 500].map(v => `
-          <button type="button" onclick="addPresetAmount(${v})" class="py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 active:scale-95 text-xs font-bold text-emerald-300 border border-emerald-500/20 transition-all">+${v}$</button>
-        `).join('');
-      } else {
-        subtitle.textContent = account === 'main' ? 'Счёт: Основные деньги' : 'Счёт: Отложенные (Сейф)';
-        modalSymbol.textContent = CURRENCIES[state.currencyIndex].symbol;
-        modalSymbol.className = 'font-display font-bold text-2xl text-zinc-400 ml-2';
-        presetRow.innerHTML = [100, 500, 1000, 5000].map(v => `
-          <button type="button" onclick="addPresetAmount(${v})" class="py-2 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 text-xs font-bold text-zinc-300 border border-white/5 transition-all">+${v.toLocaleString('ru-RU')}</button>
-        `).join('');
-      }
+      subtitle.textContent = account === 'main' ? 'Счёт: Основные деньги' : 'Счёт: Отложенные (Сейф)';
 
       if (action === 'add') {
-        title.textContent = account === 'usd' ? 'Пополнить доллары' : 'Добавить средства';
+        title.textContent = 'Добавить средства';
         iconBox.className = 'w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl';
         icon.className = 'ph-bold ph-plus';
         confirmBtn.className = 'w-full py-4 rounded-2xl font-extrabold text-base text-black bg-gradient-to-r from-emerald-400 to-vice-cyan hover:opacity-95 active:scale-[0.98] transition-all shadow-xl shadow-emerald-500/20';
         confirmBtn.textContent = 'Пополнить';
-        renderQuickTags(account === 'usd'
-          ? ['Обмен валюты 💵', 'Фриланс / Доход 💻', 'В заначку 🌴', 'Подарок 🎁']
-          : ['Зарплата 💸', 'Кэшбэк ⚡', 'Подарок 🎁', 'В копилку 🌴']);
+        renderQuickTags(['Зарплата 💸', 'Кэшбэк ⚡', 'Подарок 🎁', 'В копилку 🌴']);
       } else {
-        title.textContent = account === 'usd' ? 'Списать доллары' : 'Отнять средства';
+        title.textContent = 'Отнять средства';
         iconBox.className = 'w-11 h-11 rounded-2xl bg-vice-pink/15 border border-vice-pink/30 flex items-center justify-center text-vice-pink text-xl';
         icon.className = 'ph-bold ph-minus';
         confirmBtn.className = 'w-full py-4 rounded-2xl font-extrabold text-base text-white bg-gradient-to-r from-vice-pink to-vice-purple hover:opacity-95 active:scale-[0.98] transition-all shadow-xl shadow-vice-pink/25';
         confirmBtn.textContent = 'Списать';
-        renderQuickTags(account === 'usd'
-          ? ['Обмен в наличные 💱', 'Подписки / Сервисы 🌐', 'Покупки за границей ✈️', 'Техника 📱']
-          : ['Еда и кафе 🍔', 'Такси 🚕', 'Покупки 🛍️', 'Развлечения 🎮']);
+        renderQuickTags(['Еда и кафе 🍔', 'Такси 🚕', 'Покупки 🛍️', 'Развлечения 🎮']);
       }
 
       modal.classList.remove('hidden');
@@ -820,7 +725,24 @@
         modal.classList.remove('opacity-0');
         panel.classList.remove('translate-y-full', 'sm:translate-y-8');
       });
-      setTimeout(() => amountInput.focus(), 120);
+
+      setTimeout(() => amountInput.focus(), 150);
+    }
+
+    function renderQuickTags(tags) {
+      const container = document.getElementById('quickTags');
+      container.innerHTML = tags.map(t => `
+        <button type="button" onclick="document.getElementById('noteInput').value='${t}'" 
+          class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[11px] font-medium text-zinc-300 whitespace-nowrap transition-colors">
+          ${t}
+        </button>
+      `).join('');
+    }
+
+    function addPresetAmount(val) {
+      const input = document.getElementById('amountInput');
+      const current = parseFloat(input.value) || 0;
+      input.value = current + val;
     }
 
     function closeActionModal() {
@@ -834,25 +756,6 @@
       }, 280);
     }
 
-    function renderQuickTags(tags) {
-      const container = document.getElementById('quickTags');
-      container.innerHTML = tags.map(t => `
-        <button type="button" onclick="selectQuickTag('${t}')" class="shrink-0 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-[11px] font-medium text-zinc-300 border border-white/10 transition-colors">
-          ${t}
-        </button>
-      `).join('');
-    }
-
-    function selectQuickTag(tag) {
-      document.getElementById('noteInput').value = tag;
-    }
-
-    function addPresetAmount(val) {
-      const input = document.getElementById('amountInput');
-      const current = parseFloat(input.value) || 0;
-      input.value = +(current + val).toFixed(2);
-    }
-
     function submitTransaction() {
       const amountVal = parseFloat(document.getElementById('amountInput').value);
       const noteVal = document.getElementById('noteInput').value.trim();
@@ -864,14 +767,10 @@
         return;
       }
 
-      const currentBal = currentAccount === 'main'
-        ? state.mainBalance
-        : (currentAccount === 'savings' ? state.savingsBalance : state.usdBalance);
-
-      const activeSymbol = currentAccount === 'usd' ? '$' : CURRENCIES[state.currencyIndex].symbol;
+      const currentBal = currentAccount === 'main' ? state.mainBalance : state.savingsBalance;
 
       if (currentAction === 'sub' && amountVal > currentBal) {
-        errorBox.textContent = `Недостаточно средств! На счёте: ${formatMoney(currentBal)} ${activeSymbol}`;
+        errorBox.textContent = `Недостаточно средств! На счёте: ${formatMoney(currentBal)} ${CURRENCIES[state.currencyIndex].symbol}`;
         errorBox.classList.remove('hidden');
         return;
       }
@@ -882,16 +781,11 @@
           ? +(state.mainBalance + amountVal).toFixed(2) 
           : +(state.mainBalance - amountVal).toFixed(2);
         triggerCardFlash('card-main', 'flash-pink');
-      } else if (currentAccount === 'savings') {
+      } else {
         state.savingsBalance = currentAction === 'add' 
           ? +(state.savingsBalance + amountVal).toFixed(2) 
           : +(state.savingsBalance - amountVal).toFixed(2);
         triggerCardFlash('card-savings', 'flash-cyan');
-      } else {
-        state.usdBalance = currentAction === 'add'
-          ? +(state.usdBalance + amountVal).toFixed(2)
-          : +(state.usdBalance - amountVal).toFixed(2);
-        triggerCardFlash('card-usd', 'flash-emerald');
       }
 
       // Record Transaction
@@ -911,9 +805,10 @@
       closeActionModal();
       renderUI(true);
 
+      const currSymbol = CURRENCIES[state.currencyIndex].symbol;
       showToast(
-        `${currentAction === 'add' ? '+' : '−'}${formatMoney(amountVal)} ${activeSymbol}`,
-        currentAccount === 'usd' ? 'emerald' : (currentAction === 'add' ? 'cyan' : 'pink')
+        `${currentAction === 'add' ? '+' : '−'}${formatMoney(amountVal)} ${currSymbol}`,
+        currentAction === 'add' ? 'cyan' : 'pink'
       );
     }
 
@@ -921,19 +816,19 @@
     // MODAL 2: TRANSFER BETWEEN ACCOUNTS
     // =========================================================================
     function openTransferModal() {
-      const modal = document.getElementById('transferModal');
-      const panel = document.getElementById('transferModalPanel');
+      transferFrom = 'main';
+      updateTransferLabels();
       document.getElementById('transferAmountInput').value = '';
       document.getElementById('transferError').classList.add('hidden');
-      updateTransferLabels();
 
+      const modal = document.getElementById('transferModal');
+      const panel = document.getElementById('transferModalPanel');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       requestAnimationFrame(() => {
         modal.classList.remove('opacity-0');
         panel.classList.remove('translate-y-full', 'sm:translate-y-8');
       });
-      setTimeout(() => document.getElementById('transferAmountInput').focus(), 120);
     }
 
     function closeTransferModal() {
@@ -950,55 +845,58 @@
     function toggleTransferDirection() {
       transferFrom = transferFrom === 'main' ? 'savings' : 'main';
       updateTransferLabels();
+      document.getElementById('transferError').classList.add('hidden');
     }
 
     function updateTransferLabels() {
-      const fromEl = document.getElementById('transferFromLabel');
-      const toEl = document.getElementById('transferToLabel');
-      const availEl = document.getElementById('transferAvailableText');
-      const sym = CURRENCIES[state.currencyIndex].symbol;
+      const fromLabel = document.getElementById('transferFromLabel');
+      const toLabel = document.getElementById('transferToLabel');
+      const availText = document.getElementById('transferAvailableText');
+      const currSymbol = CURRENCIES[state.currencyIndex].symbol;
 
       if (transferFrom === 'main') {
-        fromEl.textContent = 'Основные деньги';
-        toEl.textContent = 'Отложенные';
-        availEl.textContent = `${formatMoney(state.mainBalance)} ${sym}`;
+        fromLabel.textContent = 'Основные деньги';
+        fromLabel.className = 'text-sm font-bold text-white';
+        toLabel.textContent = 'Отложенные';
+        toLabel.className = 'text-sm font-bold text-vice-cyan';
+        availText.textContent = `${formatMoney(state.mainBalance)} ${currSymbol}`;
       } else {
-        fromEl.textContent = 'Отложенные';
-        toEl.textContent = 'Основные деньги';
-        availEl.textContent = `${formatMoney(state.savingsBalance)} ${sym}`;
+        fromLabel.textContent = 'Отложенные';
+        fromLabel.className = 'text-sm font-bold text-vice-cyan';
+        toLabel.textContent = 'Основные деньги';
+        toLabel.className = 'text-sm font-bold text-white';
+        availText.textContent = `${formatMoney(state.savingsBalance)} ${currSymbol}`;
       }
     }
 
     function fillMaxTransfer() {
-      const maxVal = transferFrom === 'main' ? state.mainBalance : state.savingsBalance;
-      document.getElementById('transferAmountInput').value = maxVal;
+      const max = transferFrom === 'main' ? state.mainBalance : state.savingsBalance;
+      document.getElementById('transferAmountInput').value = max;
     }
 
     function submitTransfer() {
-      const amountVal = parseFloat(document.getElementById('transferAmountInput').value);
+      const amount = parseFloat(document.getElementById('transferAmountInput').value);
       const errorBox = document.getElementById('transferError');
-      const sym = CURRENCIES[state.currencyIndex].symbol;
+      const available = transferFrom === 'main' ? state.mainBalance : state.savingsBalance;
 
-      if (isNaN(amountVal) || amountVal <= 0) {
+      if (isNaN(amount) || amount <= 0) {
         errorBox.textContent = 'Введите сумму перевода';
         errorBox.classList.remove('hidden');
         return;
       }
-
-      const sourceBal = transferFrom === 'main' ? state.mainBalance : state.savingsBalance;
-      if (amountVal > sourceBal) {
-        errorBox.textContent = `Недостаточно средств (${formatMoney(sourceBal)} ${sym})`;
+      if (amount > available) {
+        errorBox.textContent = 'Недостаточно средств на выбранном счёте';
         errorBox.classList.remove('hidden');
         return;
       }
 
       if (transferFrom === 'main') {
-        state.mainBalance = +(state.mainBalance - amountVal).toFixed(2);
-        state.savingsBalance = +(state.savingsBalance + amountVal).toFixed(2);
+        state.mainBalance = +(state.mainBalance - amount).toFixed(2);
+        state.savingsBalance = +(state.savingsBalance + amount).toFixed(2);
         triggerCardFlash('card-savings', 'flash-cyan');
       } else {
-        state.savingsBalance = +(state.savingsBalance - amountVal).toFixed(2);
-        state.mainBalance = +(state.mainBalance + amountVal).toFixed(2);
+        state.savingsBalance = +(state.savingsBalance - amount).toFixed(2);
+        state.mainBalance = +(state.mainBalance + amount).toFixed(2);
         triggerCardFlash('card-main', 'flash-pink');
       }
 
@@ -1007,27 +905,27 @@
 
       state.transactions.unshift({
         id: Date.now(),
-        account: transferFrom === 'main' ? 'savings' : 'main',
+        account: transferFrom,
         type: 'transfer',
-        amount: amountVal,
+        amount: amount,
         title: transferFrom === 'main' ? 'Основные → Отложенные' : 'Отложенные → Основные',
-        note: transferFrom === 'main' ? 'В копилку 🌴' : 'Снятие с сейфа 💸',
+        note: transferFrom === 'main' ? 'В отложенные 🌴' : 'Снятие из сейфа 💳',
         time: timeStr
       });
 
       saveState();
       closeTransferModal();
       renderUI(true);
-      showToast(`Переведено ${formatMoney(amountVal)} ${sym}`, 'cyan');
+      showToast('Перевод выполнен', 'cyan');
     }
 
     // =========================================================================
-    // MODAL 3 & 4: SAVINGS GOAL & CLEAR HISTORY
+    // MODAL 3 & 4: GOAL & CLEAR HISTORY
     // =========================================================================
     function openGoalModal() {
+      document.getElementById('goalInput').value = state.savingsGoal;
       const modal = document.getElementById('goalModal');
       const panel = document.getElementById('goalModalPanel');
-      document.getElementById('goalInput').value = state.savingsGoal;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       requestAnimationFrame(() => {
@@ -1053,7 +951,7 @@
         state.savingsGoal = val;
         saveState();
         renderUI(false);
-        showToast('Цель обновлена 🎯', 'cyan');
+        showToast('Цель обновлена', 'cyan');
       }
       closeGoalModal();
     }
@@ -1083,12 +981,11 @@
     }
 
     // =========================================================================
-    // VISUAL FEEDBACK & INIT
+    // VISUAL FEEDBACK HELPERS (FLASH & TOAST)
     // =========================================================================
     function triggerCardFlash(cardId, className) {
       const el = document.getElementById(cardId);
-      if (!el) return;
-      el.classList.remove('flash-pink', 'flash-cyan', 'flash-emerald');
+      el.classList.remove('flash-pink', 'flash-cyan');
       void el.offsetWidth; // trigger reflow
       el.classList.add(className);
     }
@@ -1100,8 +997,7 @@
       const textEl = document.getElementById('toastText');
 
       textEl.textContent = text;
-      const dotColor = color === 'pink' ? 'bg-vice-pink' : (color === 'emerald' ? 'bg-emerald-400' : 'bg-vice-cyan');
-      dot.className = `w-2 h-2 rounded-full ${dotColor}`;
+      dot.className = `w-2 h-2 rounded-full ${color === 'pink' ? 'bg-vice-pink' : 'bg-vice-cyan'}`;
 
       toast.classList.remove('opacity-0', '-translate-y-4');
       clearTimeout(toastTimeout);
@@ -1110,21 +1006,18 @@
       }, 2200);
     }
 
-    // Keyboard Enter support inside modals
-    document.getElementById('amountInput').addEventListener('keydown', (e) => {
+    // Enter key support inside inputs
+    document.getElementById('amountInput').addEventListener('keydown', e => {
       if (e.key === 'Enter') submitTransaction();
     });
-    document.getElementById('noteInput').addEventListener('keydown', (e) => {
+    document.getElementById('noteInput').addEventListener('keydown', e => {
       if (e.key === 'Enter') submitTransaction();
     });
-    document.getElementById('transferAmountInput').addEventListener('keydown', (e) => {
+    document.getElementById('transferAmountInput').addEventListener('keydown', e => {
       if (e.key === 'Enter') submitTransfer();
     });
-    document.getElementById('goalInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') saveGoal();
-    });
 
-    // Boot application
+    // Initialize App
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       renderUI(false);
